@@ -1,0 +1,237 @@
+{
+ "actions": [],
+ "autoname": "BD-.#####",
+ "creation": "2026-12-23 10:16:12.100879",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "company",
+  "complaint",
+  "complaint_text",
+  "cb_1",
+  "status",
+  "error_message",
+  "sb_summary",
+  "summary",
+  "draft_reply",
+  "sb_findings",
+  "findings",
+  "sb_corrections",
+  "corrections",
+  "calculated_on",
+  "sb_approval",
+  "sales_approver",
+  "sales_approved_on",
+  "cb_2",
+  "accounts_approver",
+  "accounts_approved_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "remember_last_selected_value": 1
+  },
+  {
+   "fieldname": "complaint",
+   "fieldtype": "Link",
+   "label": "Complaint",
+   "options": "Communication"
+  },
+  {
+   "fieldname": "complaint_text",
+   "fieldtype": "Text Editor",
+   "label": "Complaint Text",
+   "fetch_from": "complaint.content",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "New\nInvestigating\nSales Approval\nAccounts Approval\nWaiting for Proof\nCorrected\nNo Correction\nFailed",
+   "default": "New",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_message",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "depends_on": "eval:doc.status=='Failed'",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_summary",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "Short Summary"
+  },
+  {
+   "fieldname": "draft_reply",
+   "fieldtype": "Text Editor",
+   "label": "Draft Reply to Customer"
+  },
+  {
+   "fieldname": "sb_findings",
+   "fieldtype": "Section Break",
+   "label": "Findings"
+  },
+  {
+   "fieldname": "findings",
+   "fieldtype": "Table",
+   "label": "Findings",
+   "options": "Dispute Finding"
+  },
+  {
+   "fieldname": "sb_corrections",
+   "fieldtype": "Section Break",
+   "label": "Corrections"
+  },
+  {
+   "fieldname": "corrections",
+   "fieldtype": "Table",
+   "label": "Corrections",
+   "options": "Dispute Correction",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "calculated_on",
+   "fieldtype": "Datetime",
+   "label": "Calculated On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "sales_approver",
+   "fieldtype": "Link",
+   "label": "Sales Approver",
+   "options": "User",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Sales Approved On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accounts_approver",
+   "fieldtype": "Link",
+   "label": "Accounts Approver",
+   "options": "User",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "accounts_approved_on",
+   "fieldtype": "Datetime",
+   "label": "Accounts Approved On",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-23 10:16:12.100879",
+ "modified_by": "Administrator",
+ "module": "Bill Dispute",
+ "name": "Bill Dispute",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "customer",
+ "track_changes": 1
+}

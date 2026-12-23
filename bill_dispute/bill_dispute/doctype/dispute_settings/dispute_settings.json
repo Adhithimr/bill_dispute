@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 10:16:12.100879",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ai_provider",
+  "model",
+  "api_key",
+  "max_requests"
+ ],
+ "fields": [
+  {
+   "fieldname": "ai_provider",
+   "fieldtype": "Select",
+   "label": "AI Provider",
+   "options": "Groq\nGemini",
+   "default": "Groq",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "reqd": 1,
+   "description": "e.g. openai/gpt-oss-120b (Groq) or a Gemini flash model"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key"
+  },
+  {
+   "fieldname": "max_requests",
+   "fieldtype": "Int",
+   "label": "Maximum Requests per Agent Run",
+   "default": "12",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-23 10:16:12.100879",
+ "modified_by": "Administrator",
+ "module": "Bill Dispute",
+ "name": "Dispute Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "print": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

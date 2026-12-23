@@ -1,0 +1,204 @@
+{
+ "actions": [],
+ "creation": "2026-12-23 15:35:55.049615",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "raised_by",
+  "type",
+  "bill_or_delivery_type",
+  "bill_or_delivery",
+  "item",
+  "what_is_claimed",
+  "true_fact",
+  "verdict",
+  "sb_facts",
+  "fact_qty",
+  "fact_rate",
+  "fact_discount_percent",
+  "cb_facts",
+  "correct_customer",
+  "sb_proof",
+  "proof_doctype",
+  "proof_name",
+  "proof_quote",
+  "sb_challenge",
+  "challenger_verdict",
+  "challenger_reason",
+  "challenge_round",
+  "sb_review",
+  "original_verdict",
+  "change_reason",
+  "changed_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "raised_by",
+   "fieldtype": "Select",
+   "label": "Raised By",
+   "options": "Customer\nAgent",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Price\nQuantity\nDiscount\nGoods Returned\nPayment\nNot Billed\nBilled Twice\nOther",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "bill_or_delivery_type",
+   "fieldtype": "Link",
+   "label": "Bill or Delivery Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "bill_or_delivery",
+   "fieldtype": "Dynamic Link",
+   "label": "Bill or Delivery",
+   "options": "bill_or_delivery_type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "what_is_claimed",
+   "fieldtype": "Small Text",
+   "label": "What Is Claimed",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "true_fact",
+   "fieldtype": "Small Text",
+   "label": "True Fact"
+  },
+  {
+   "fieldname": "verdict",
+   "fieldtype": "Select",
+   "label": "Verdict",
+   "options": "Not proven\nTrue\nFalse\nPartly true",
+   "default": "Not proven",
+   "in_list_view": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_facts",
+   "fieldtype": "Section Break",
+   "label": "Facts for Calculation"
+  },
+  {
+   "fieldname": "fact_qty",
+   "fieldtype": "Float",
+   "label": "Accepted / Correct Qty"
+  },
+  {
+   "fieldname": "fact_rate",
+   "fieldtype": "Currency",
+   "label": "Correct Rate"
+  },
+  {
+   "fieldname": "fact_discount_percent",
+   "fieldtype": "Percent",
+   "label": "Discount %"
+  },
+  {
+   "fieldname": "cb_facts",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "correct_customer",
+   "fieldtype": "Link",
+   "label": "Correct Customer",
+   "options": "Customer",
+   "description": "For a payment recorded against the wrong customer"
+  },
+  {
+   "fieldname": "sb_proof",
+   "fieldtype": "Section Break",
+   "label": "Proof"
+  },
+  {
+   "fieldname": "proof_doctype",
+   "fieldtype": "Link",
+   "label": "Proof Document Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "proof_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Proof Document",
+   "options": "proof_doctype"
+  },
+  {
+   "fieldname": "proof_quote",
+   "fieldtype": "Small Text",
+   "label": "Exact Words"
+  },
+  {
+   "fieldname": "sb_challenge",
+   "fieldtype": "Section Break",
+   "label": "Challenger"
+  },
+  {
+   "fieldname": "challenger_verdict",
+   "fieldtype": "Select",
+   "label": "Challenger Opinion",
+   "options": "\nAgree\nDisagree"
+  },
+  {
+   "fieldname": "challenger_reason",
+   "fieldtype": "Small Text",
+   "label": "Challenger Reason"
+  },
+  {
+   "fieldname": "challenge_round",
+   "fieldtype": "Int",
+   "label": "Challenge Round",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_review",
+   "fieldtype": "Section Break",
+   "label": "Sales Review"
+  },
+  {
+   "fieldname": "original_verdict",
+   "fieldtype": "Data",
+   "label": "Original Verdict",
+   "read_only": 1
+  },
+  {
+   "fieldname": "change_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Change"
+  },
+  {
+   "fieldname": "changed_by",
+   "fieldtype": "Link",
+   "label": "Changed By",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-23 10:16:12.100879",
+ "modified_by": "Administrator",
+ "module": "Bill Dispute",
+ "name": "Dispute Finding",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "autoname": "DAR-.#####",
+ "creation": "2026-12-23 10:16:12.100879",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bill_dispute",
+  "agent",
+  "status",
+  "requests_used",
+  "cb_1",
+  "error",
+  "answer",
+  "sb_steps",
+  "steps"
+ ],
+ "fields": [
+  {
+   "fieldname": "bill_dispute",
+   "fieldtype": "Link",
+   "label": "Bill Dispute",
+   "options": "Bill Dispute",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "agent",
+   "fieldtype": "Select",
+   "label": "Agent",
+   "options": "Reader\nInvestigator\nChallenger",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Queued\nRunning\nCompleted\nFailed",
+   "default": "Queued",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "requests_used",
+   "fieldtype": "Int",
+   "label": "Requests Used",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "answer",
+   "fieldtype": "Code",
+   "label": "Answer",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_steps",
+   "fieldtype": "Section Break",
+   "label": "Steps"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "Dispute Agent Step",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-23 10:16:12.100879",
+ "modified_by": "Administrator",
+ "module": "Bill Dispute",
+ "name": "Dispute Agent Run",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "report": 1,
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
