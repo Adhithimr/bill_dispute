@@ -1,0 +1,22 @@
+{
+ "customers": [],
+ "items": [],
+ "orders": [],
+ "deliveries": [],
+ "invoices": [],
+ "payments": [],
+ "messages": [
+  {
+   "id": "f-wh2",
+   "date": "2026-07-03",
+   "from": "Warehouse",
+   "direction": "Received",
+   "linked_to": [
+    "Delivery Note",
+    "DN-F1"
+   ],
+   "subject": "Second carton from Fern Clinics",
+   "text": "A second carton from Fern Clinics was found at the courier office. It has 2 more damaged monitors. We accept these 2 as well."
+  }
+ ]
+}
