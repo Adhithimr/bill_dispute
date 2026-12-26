@@ -279,3 +279,10 @@ required_apps = ["erpnext"]
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doc_events = {
+	"Sales Invoice": {"on_cancel": "bill_dispute.posting.on_cancel"},
+	"Payment Entry": {"on_cancel": "bill_dispute.posting.on_cancel"},
+}
+
+permission_query_conditions = {"Dispute Agent Run": "bill_dispute.permissions.agent_run_query"}
+has_permission = {"Dispute Agent Run": "bill_dispute.permissions.agent_run_permission"}

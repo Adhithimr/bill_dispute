@@ -8,9 +8,11 @@
   "correction_kind",
   "original_doctype",
   "original_document",
+  "new_customer",
   "item_code",
   "qty",
   "rate",
+  "price_only",
   "net_amount",
   "gst_amount",
   "total",
@@ -41,6 +43,14 @@
    "in_list_view": 1
   },
   {
+   "fieldname": "new_customer",
+   "fieldtype": "Link",
+   "label": "Move Payment To",
+   "options": "Customer",
+   "read_only": 1,
+   "depends_on": "eval:doc.correction_kind=='Payment Reassignment'"
+  },
+  {
    "fieldname": "item_code",
    "fieldtype": "Link",
    "label": "Item",
@@ -55,6 +65,13 @@
    "fieldname": "rate",
    "fieldtype": "Currency",
    "label": "Rate"
+  },
+  {
+   "fieldname": "price_only",
+   "fieldtype": "Check",
+   "label": "Price Difference Only",
+   "read_only": 1,
+   "default": "0"
   },
   {
    "fieldname": "net_amount",
@@ -101,7 +118,7 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-12-23 10:16:12.100879",
+ "modified": "2026-12-26 17:40:00.000000",
  "modified_by": "Administrator",
  "module": "Bill Dispute",
  "name": "Dispute Correction",
