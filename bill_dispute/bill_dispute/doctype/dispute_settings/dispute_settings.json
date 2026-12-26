@@ -5,9 +5,14 @@
  "engine": "InnoDB",
  "field_order": [
   "ai_provider",
+  "api_url",
   "model",
   "api_key",
-  "max_requests"
+  "max_requests",
+  "agent_instructions_section",
+  "reader_instructions",
+  "investigator_instructions",
+  "challenger_instructions"
  ],
  "fields": [
   {
@@ -17,6 +22,14 @@
    "options": "Groq\nGemini",
    "default": "Groq",
    "reqd": 1
+  },
+  {
+   "fieldname": "api_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "API URL",
+   "default": "https://generativelanguage.googleapis.com/v1beta",
+   "description": "Base URL of the API, without the model name. The API key is sent to this address. Leave empty to use Google's Gemini address."
   },
   {
    "fieldname": "model",
@@ -36,13 +49,38 @@
    "label": "Maximum Requests per Agent Run",
    "default": "12",
    "reqd": 1
+  },
+  {
+   "fieldname": "agent_instructions_section",
+   "fieldtype": "Section Break",
+   "label": "Agent Instructions",
+   "collapsible": 1,
+   "description": "Leave empty to use the built-in instructions. The safety rules and answer format are always added by the app."
+  },
+  {
+   "fieldname": "reader_instructions",
+   "fieldtype": "Long Text",
+   "label": "Reader Instructions",
+   "description": "Splits the complaint into separate claims."
+  },
+  {
+   "fieldname": "investigator_instructions",
+   "fieldtype": "Long Text",
+   "label": "Investigator Instructions",
+   "description": "Checks each claim, gives a verdict and proof, and writes the summary and draft reply."
+  },
+  {
+   "fieldname": "challenger_instructions",
+   "fieldtype": "Long Text",
+   "label": "Challenger Instructions",
+   "description": "Reviews each verdict and sends it back when it disagrees."
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-23 10:16:12.100879",
+ "modified": "2026-12-26 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Bill Dispute",
  "name": "Dispute Settings",
